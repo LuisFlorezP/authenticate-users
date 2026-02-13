@@ -1,0 +1,29 @@
+{
+  "name": "authenticate-users",
+  "version": "1.0.0",
+  "description": "Serverless Lambda project with API Gateway integration",
+  "main": "handler.js",
+  "scripts": {
+    "copy-env": "cp .env.example .env",
+    "deploy:dev": "export $(cat .env | xargs) && serverless deploy --stage $STAGE --region $AWS_REGION --aws-profile $AWS_PROFILE",
+    "deploy:prod": "export $(cat .env | xargs) && serverless deploy --stage $STAGE --region $AWS_REGION --aws-profile $AWS_PROFILE",
+    "remove:dev": "export $(cat .env | xargs) && serverless remove --stage $STAGE --region $AWS_REGION --aws-profile $AWS_PROFILE",
+    "remove:prod": "export $(cat .env | xargs) && serverless remove --stage $STAGE --region $AWS_REGION --aws-profile $AWS_PROFILE",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "serverless",
+    "lambda",
+    "api-gateway",
+    "aws"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.160",
+    "@types/node": "^25.2.3",
+    "serverless": "^3.38.0",
+    "serverless-plugin-typescript": "^2.1.5",
+    "typescript": "^5.9.3"
+  }
+}

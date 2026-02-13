@@ -1,0 +1,63 @@
+service: authenticate-users
+
+frameworkVersion: '3'
+
+useDotenv: true
+
+plugins:
+  - serverless-plugin-typescript
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ${opt:region}
+  stage: ${opt:stage}
+  stackName: ${self:service}-${self:provider.stage}-service
+  memorySize: ${env:LAMBDA_MEMORY_SIZE}
+  timeout: ${env:LAMBDA_TIMEOUT}
+  apiGateway:
+    restApiId: ${env:API_GATEWAY_ID}
+    restApiRootResourceId: ${env:API_GATEWAY_ROOT_RESOURCE_ID}
+  environment:
+    STAGE: ${self:provider.stage}
+    REGION: ${self:provider.region}
+    API_GATEWAY_ID: ${env:API_GATEWAY_ID}
+    API_GATEWAY_ROOT_RESOURCE_ID: ${env:API_GATEWAY_ROOT_RESOURCE_ID}
+  iam:
+    role:
+      name: ${self:service}-${self:provider.stage}-role
+      statements:
+        - Effect: Allow
+          Action:
+            - logs:CreateLogGroup
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+          Resource: '*'
+
+functions:
+  helloWorld:
+    handler: src/handler.helloWorld
+    description: Función Lambda de prueba para saludo
+    events:
+      - http:
+          path: /hello
+          method: get
+          cors: true
+
+  registerUser:
+    handler: src/users/handler.registerUser
+    description: Función Lambda para registro de usuarios
+    events:
+      - http:
+          path: /users/register
+          method: post
+          cors: true
+
+package:
+  individually: true
+  patterns:
+    - '!.git/**'
+    - '!.vscode/**'
+    - '!*.md'
+    - '!.env*'
+    - '!tsconfig.json'
